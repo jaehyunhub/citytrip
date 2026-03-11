@@ -418,26 +418,22 @@ export function ReviewsProvider({ children }: { children: ReactNode }) {
   );
 
   const toggleHelpful = useCallback((reviewId: number) => {
+    const isCurrentlyHelpful = helpfulSet.has(reviewId);
+
     setHelpfulSet((prev) => {
       const next = new Set(prev);
-      if (next.has(reviewId)) {
-        next.delete(reviewId);
-        setReviews((prevReviews) =>
-          prevReviews.map((r) =>
-            r.id === reviewId ? { ...r, helpful: r.helpful - 1 } : r
-          )
-        );
-      } else {
-        next.add(reviewId);
-        setReviews((prevReviews) =>
-          prevReviews.map((r) =>
-            r.id === reviewId ? { ...r, helpful: r.helpful + 1 } : r
-          )
-        );
-      }
+      isCurrentlyHelpful ? next.delete(reviewId) : next.add(reviewId);
       return next;
     });
-  }, []);
+
+    setReviews((prev) =>
+      prev.map((r) =>
+        r.id === reviewId
+          ? { ...r, helpful: r.helpful + (isCurrentlyHelpful ? -1 : 1) }
+          : r
+      )
+    );
+  }, [helpfulSet]);
 
   const deleteReview = useCallback((reviewId: number) => {
     setReviews((prev) => prev.filter((r) => r.id !== reviewId));
