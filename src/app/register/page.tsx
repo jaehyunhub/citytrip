@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { createClient } from "@/lib/supabase/server";
+import RegisterForm from "@/components/auth/register-form";
 
 export default async function RegisterPage({
   searchParams,
@@ -57,105 +56,7 @@ export default async function RegisterPage({
           </p>
         </div>
 
-        {/* Success Message */}
-        {success && (
-          <div className="mb-4 rounded border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
-            가입 완료! 이메일을 확인하여 계정을 인증해주세요.
-          </div>
-        )}
-
-        {/* Error Message */}
-        {error && (
-          <div className="mb-4 rounded border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
-            {decodeURIComponent(error)}
-          </div>
-        )}
-
-        {/* Form */}
-        <form action={register} className="space-y-4">
-          <div className="space-y-1.5">
-            <label className="text-sm font-medium text-gray-700" htmlFor="name">
-              이름
-            </label>
-            <Input
-              id="name"
-              name="name"
-              type="text"
-              placeholder="홍길동"
-              className="h-11 bg-white border-gray-200 text-gray-900 placeholder:text-gray-300 focus:border-gray-400"
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <label className="text-sm font-medium text-gray-700" htmlFor="email">
-              이메일
-            </label>
-            <Input
-              id="email"
-              name="email"
-              type="email"
-              placeholder="hello@example.com"
-              required
-              className="h-11 bg-white border-gray-200 text-gray-900 placeholder:text-gray-300 focus:border-gray-400"
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <label className="text-sm font-medium text-gray-700" htmlFor="password">
-              비밀번호
-            </label>
-            <Input
-              id="password"
-              name="password"
-              type="password"
-              placeholder="8자 이상 입력하세요"
-              required
-              minLength={8}
-              className="h-11 bg-white border-gray-200 text-gray-900 placeholder:text-gray-300 focus:border-gray-400"
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <label className="text-sm font-medium text-gray-700" htmlFor="password-confirm">
-              비밀번호 확인
-            </label>
-            <Input
-              id="password-confirm"
-              name="password-confirm"
-              type="password"
-              placeholder="비밀번호를 다시 입력하세요"
-              required
-              className="h-11 bg-white border-gray-200 text-gray-900 placeholder:text-gray-300 focus:border-gray-400"
-            />
-          </div>
-
-          {/* Terms */}
-          <div className="flex items-start gap-2 pt-1">
-            <input
-              id="terms"
-              type="checkbox"
-              required
-              className="mt-0.5 h-4 w-4 rounded border-gray-300 accent-gray-900 cursor-pointer"
-            />
-            <label htmlFor="terms" className="text-xs text-gray-400 leading-relaxed cursor-pointer">
-              <Link href="/terms" className="text-gray-600 hover:text-gray-900 underline underline-offset-2 transition-colors">
-                이용약관
-              </Link>
-              {" "}및{" "}
-              <Link href="/privacy" className="text-gray-600 hover:text-gray-900 underline underline-offset-2 transition-colors">
-                개인정보처리방침
-              </Link>
-              에 동의합니다
-            </label>
-          </div>
-
-          <Button
-            type="submit"
-            className="w-full h-11 bg-gray-900 text-white hover:bg-gray-700 font-medium"
-          >
-            가입하기
-          </Button>
-        </form>
+        <RegisterForm action={register} error={error} success={success} />
 
         {/* Login link */}
         <p className="mt-8 text-center text-sm text-gray-400">
