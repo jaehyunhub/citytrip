@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { createClient } from "@/lib/supabase/server";
+import LoginForm from "@/components/auth/login-form";
 
 export default async function LoginPage({
   searchParams,
@@ -47,57 +46,7 @@ export default async function LoginPage({
           </p>
         </div>
 
-        {/* Error Message */}
-        {error && (
-          <div className="mb-4 rounded border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
-            {error === "auth_callback_failed"
-              ? "인증에 실패했습니다. 다시 시도해주세요."
-              : decodeURIComponent(error)}
-          </div>
-        )}
-
-        {/* Form */}
-        <form action={login} className="space-y-4">
-          <div className="space-y-1.5">
-            <label className="text-sm font-medium text-gray-700" htmlFor="email">
-              이메일
-            </label>
-            <Input
-              id="email"
-              name="email"
-              type="email"
-              placeholder="hello@example.com"
-              required
-              className="h-11 bg-white border-gray-200 text-gray-900 placeholder:text-gray-300 focus:border-gray-400"
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between">
-              <label className="text-sm font-medium text-gray-700" htmlFor="password">
-                비밀번호
-              </label>
-              <Link href="#" className="text-xs text-gray-400 hover:text-gray-700 transition-colors">
-                비밀번호를 잊으셨나요?
-              </Link>
-            </div>
-            <Input
-              id="password"
-              name="password"
-              type="password"
-              placeholder="••••••••"
-              required
-              className="h-11 bg-white border-gray-200 text-gray-900 placeholder:text-gray-300 focus:border-gray-400"
-            />
-          </div>
-
-          <Button
-            type="submit"
-            className="w-full h-11 bg-gray-900 text-white hover:bg-gray-700 font-medium"
-          >
-            로그인
-          </Button>
-        </form>
+        <LoginForm action={login} error={error} />
 
         {/* Sign up link */}
         <p className="mt-8 text-center text-sm text-gray-400">
